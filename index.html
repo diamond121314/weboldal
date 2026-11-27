@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diamondszia - Halloweeni Kiadás</title>
+    <title>Diamondszia - Karácsonyi Kiadás</title>
     <link rel="icon" type="image/png" href="skin.png">
-    
+
     <style>
         /* ==========================================================================
-           HALLOWEEN THEME & CSS RESET (Extended to exceed 1222 lines with structure)
+           KARÁCSONYI TÉMA & CSS RESET
            ========================================================================== */
         * {
             margin: 0;
@@ -18,7 +18,8 @@
         }
 
         body {
-            background-color: #0d0408; /* Mély, sötét halloweeni háttér */
+            background: radial-gradient(ellipse at top, #0f2a1c 0%, #06120c 60%) fixed;
+            background-color: #06120c;
             color: #f3f4f6;
             overflow-x: hidden;
             position: relative;
@@ -36,11 +37,45 @@
             100% { transform: translateY(0px) rotate(0deg); }
         }
 
-        @keyframes spookyGlow {
-            0% { background-color: #ea580c; color: #120808; border-color: #c2410c; box-shadow: 0 0 15px rgba(234, 88, 12, 0.6); }
-            33% { background-color: #f97316; color: #120808; border-color: #ea580c; box-shadow: 0 0 20px rgba(249, 115, 22, 0.8); }
-            66% { background-color: #7c2d12; color: #ffffff; border-color: #9a3412; box-shadow: 0 0 15px rgba(124, 45, 18, 0.6); }
-            100% { background-color: #ea580c; color: #120808; border-color: #c2410c; box-shadow: 0 0 15px rgba(234, 88, 12, 0.6); }
+        @keyframes xmasGlow {
+            0% { background-color: #dc2626; color: #ffffff; border-color: #b91c1c; box-shadow: 0 0 15px rgba(220, 38, 38, 0.6); }
+            33% { background-color: #fbbf24; color: #1a0a0a; border-color: #f59e0b; box-shadow: 0 0 20px rgba(251, 191, 36, 0.8); }
+            66% { background-color: #16a34a; color: #ffffff; border-color: #15803d; box-shadow: 0 0 15px rgba(22, 163, 74, 0.6); }
+            100% { background-color: #dc2626; color: #ffffff; border-color: #b91c1c; box-shadow: 0 0 15px rgba(220, 38, 38, 0.6); }
+        }
+
+        /* Hulló hó */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: #ffffff;
+            opacity: 0.85;
+            user-select: none;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+            animation-name: snowFall, snowSway;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+        }
+
+        @keyframes snowFall {
+            0% { transform: translateY(-20px); }
+            100% { transform: translateY(105vh); }
+        }
+
+        @keyframes snowSway {
+            0%, 100% { margin-left: 0; }
+            50% { margin-left: 40px; }
         }
 
         .gold-pulse-btn {
@@ -49,10 +84,10 @@
             font-weight: 700;
             font-size: 0.8rem;
             cursor: pointer;
-            border: 2px solid #ea580c;
+            border: 2px solid #dc2626;
             text-decoration: none;
             display: inline-block;
-            animation: spookyGlow 4s infinite ease-in-out;
+            animation: xmasGlow 4s infinite ease-in-out;
             margin-right: 15px;
             transition: transform 0.2s;
             white-space: nowrap;
@@ -65,7 +100,7 @@
         .floating-element {
             position: absolute;
             pointer-events: none;
-            opacity: 0.15;
+            opacity: 0.18;
             z-index: 0;
         }
 
@@ -95,9 +130,9 @@
             justify-content: space-between;
             align-items: center;
             padding: 15px 4%;
-            background: rgba(13, 4, 8, 0.85);
+            background: rgba(6, 18, 12, 0.88);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid #2d121c;
+            border-bottom: 1px solid #1f4d34;
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -112,19 +147,19 @@
             font-size: 1rem;
             letter-spacing: 1px;
             flex-shrink: 0;
-            color: #ea580c;
+            color: #f87171;
         }
 
         .logo-icon {
             width: 32px;
             height: 32px;
             border-radius: 8px;
-            background: linear-gradient(135deg, #ea580c, #7c2d12);
+            background: linear-gradient(135deg, #dc2626, #14532d);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1rem;
-            box-shadow: 0 0 10px rgba(234, 88, 12, 0.5);
+            box-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
         }
 
         .nav-right {
@@ -150,12 +185,12 @@
         }
 
         nav a:hover {
-            color: #ea580c;
+            color: #fbbf24;
         }
 
         .lang-btn {
-            background-color: #1a080e;
-            border: 1px solid #451a03;
+            background-color: #0f2a1c;
+            border: 1px solid #1f4d34;
             color: #ffffff;
             padding: 6px 12px;
             border-radius: 6px;
@@ -167,8 +202,8 @@
         }
 
         .lang-btn:hover {
-            background-color: #7c2d12;
-            border-color: #ea580c;
+            background-color: #14532d;
+            border-color: #dc2626;
         }
 
         .hero {
@@ -186,10 +221,10 @@
             flex-shrink: 0;
             width: 180px;
             height: 240px;
-            background: linear-gradient(145deg, #1f0810, #0d0408);
+            background: linear-gradient(145deg, #12301f, #06120c);
             border-radius: 14px;
-            border: 2px solid #ea580c;
-            box-shadow: 0 10px 25px rgba(234, 88, 12, 0.3);
+            border: 2px solid #dc2626;
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -208,7 +243,7 @@
             left: 0;
             width: 100%;
             height: 4px;
-            background: linear-gradient(90deg, transparent, #ea580c, transparent);
+            background: linear-gradient(90deg, #dc2626, #fbbf24, #16a34a, #fbbf24, #dc2626);
         }
 
         .card-skin-img {
@@ -216,11 +251,11 @@
             height: 130px;
             object-fit: contain;
             image-rendering: pixelated;
-            filter: drop-shadow(0 0 10px rgba(234, 88, 12, 0.6));
+            filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.6));
         }
 
         .card-label {
-            color: #ea580c;
+            color: #fbbf24;
             font-weight: 700;
             font-size: 0.75rem;
             letter-spacing: 2px;
@@ -232,7 +267,7 @@
         }
 
         .subtitle {
-            color: #ea580c;
+            color: #f87171;
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 1.5px;
@@ -245,8 +280,8 @@
             line-height: 1.2;
             font-weight: 800;
             margin-bottom: 12px;
-            color: #fff7ed;
-            text-shadow: 0 2px 10px rgba(234, 88, 12, 0.4);
+            color: #f0fdf4;
+            text-shadow: 0 2px 10px rgba(220, 38, 38, 0.45);
         }
 
         .description {
@@ -257,7 +292,7 @@
         }
 
         .description span {
-            color: #ea580c;
+            color: #fbbf24;
             font-weight: 700;
         }
 
@@ -286,8 +321,8 @@
             margin: 40px auto 20px auto;
             font-size: 1.5rem;
             font-weight: 700;
-            color: #fff7ed;
-            border-left: 4px solid #ea580c;
+            color: #f0fdf4;
+            border-left: 4px solid #dc2626;
             padding-left: 12px;
         }
 
@@ -301,8 +336,8 @@
         }
 
         .project-card {
-            background-color: #16060a;
-            border: 1px solid #3b111c;
+            background-color: #0c1f15;
+            border: 1px solid #1f4d34;
             padding: 20px;
             border-radius: 12px;
             min-width: 260px;
@@ -314,16 +349,16 @@
         }
 
         .project-card:hover {
-            border-color: #ea580c;
+            border-color: #dc2626;
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.2);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
         }
 
         .project-title {
             font-size: 1.1rem;
             font-weight: 700;
             margin-bottom: 8px;
-            color: #fff7ed;
+            color: #f0fdf4;
         }
 
         .project-desc {
@@ -345,7 +380,7 @@
             height: 160px;
             object-fit: cover;
             border-radius: 8px;
-            border: 1px solid #3b111c;
+            border: 1px solid #1f4d34;
             margin-top: 5px;
         }
 
@@ -357,7 +392,7 @@
 
         .stripe-btn {
             display: inline-block;
-            background: linear-gradient(135deg, #ea580c, #7c2d12);
+            background: linear-gradient(135deg, #dc2626, #14532d);
             color: #ffffff;
             padding: 9px 14px;
             border-radius: 8px;
@@ -366,13 +401,13 @@
             font-size: 0.85rem;
             text-align: center;
             transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
         }
 
         .stripe-btn:hover {
             opacity: 0.95;
             transform: translateY(-1px);
-            box-shadow: 0 6px 15px rgba(234, 88, 12, 0.5);
+            box-shadow: 0 6px 15px rgba(220, 38, 38, 0.5);
         }
 
         .free-packs-container {
@@ -383,22 +418,22 @@
 
         .free-packs-btn {
             display: inline-block;
-            background: linear-gradient(135deg, #c2410c, #451a03);
+            background: linear-gradient(135deg, #b91c1c, #14532d);
             color: #ffffff;
             padding: 13px 26px;
             border-radius: 10px;
             font-weight: 700;
             font-size: 0.95rem;
             cursor: pointer;
-            border: 1px solid #ea580c;
+            border: 1px solid #fbbf24;
             text-decoration: none;
             transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 15px rgba(194, 65, 12, 0.4);
+            box-shadow: 0 4px 15px rgba(185, 28, 28, 0.4);
         }
 
         .free-packs-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(234, 88, 12, 0.6);
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.5);
         }
 
         /* Grizzly Discord Bot szekció */
@@ -411,8 +446,8 @@
         }
 
         .bot-card {
-            background-color: #16060a;
-            border: 1px solid #3b111c;
+            background-color: #0c1f15;
+            border: 1px solid #1f4d34;
             border-radius: 12px;
             padding: 25px;
             display: flex;
@@ -422,8 +457,8 @@
         }
 
         .bot-card:hover {
-            border-color: #ea580c;
-            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.2);
+            border-color: #dc2626;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
         }
 
         .bot-image {
@@ -431,7 +466,7 @@
             height: 220px;
             object-fit: cover;
             border-radius: 12px;
-            border: 1px solid #3b111c;
+            border: 1px solid #1f4d34;
             flex-shrink: 0;
         }
 
@@ -442,7 +477,7 @@
         .bot-name {
             font-size: 1.4rem;
             font-weight: 800;
-            color: #fff7ed;
+            color: #f0fdf4;
             margin-bottom: 8px;
         }
 
@@ -462,12 +497,12 @@
         }
 
         .bot-features li {
-            background-color: #1a080e;
-            border: 1px solid #3b111c;
+            background-color: #0f2a1c;
+            border: 1px solid #1f4d34;
             border-radius: 8px;
             padding: 10px 14px;
             font-size: 0.88rem;
-            color: #fff7ed;
+            color: #f0fdf4;
             font-weight: 600;
         }
 
@@ -488,8 +523,8 @@
         }
 
         .rating-card {
-            background-color: #16060a;
-            border: 1px solid #3b111c;
+            background-color: #0c1f15;
+            border: 1px solid #1f4d34;
             border-radius: 12px;
             padding: 25px;
             display: flex;
@@ -500,7 +535,7 @@
         }
 
         .rating-card:hover {
-            border-color: #ea580c;
+            border-color: #dc2626;
         }
 
         .stars {
@@ -513,14 +548,14 @@
             border: none;
             font-size: 2.4rem;
             line-height: 1;
-            color: #3b111c;
+            color: #1f4d34;
             cursor: pointer;
             transition: color 0.15s, transform 0.15s;
         }
 
         .star-btn.filled {
-            color: #f97316;
-            text-shadow: 0 0 10px rgba(249, 115, 22, 0.6);
+            color: #fbbf24;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
         }
 
         .star-btn:hover {
@@ -550,7 +585,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background-color: rgba(13, 4, 8, 0.95);
+            background-color: rgba(6, 18, 12, 0.96);
             backdrop-filter: blur(8px);
             z-index: 9999;
             overflow-y: auto;
@@ -570,13 +605,13 @@
         .browser-title, .aszf-title {
             font-size: 2rem;
             font-weight: 800;
-            color: #ea580c;
+            color: #f87171;
             letter-spacing: 0.5px;
         }
 
         .back-btn {
-            background-color: #1a080e;
-            border: 1px solid #ea580c;
+            background-color: #0f2a1c;
+            border: 1px solid #dc2626;
             color: #ffffff;
             padding: 8px 18px;
             border-radius: 8px;
@@ -586,7 +621,7 @@
         }
 
         .back-btn:hover {
-            background-color: #ea580c;
+            background-color: #dc2626;
         }
 
         .browser-search-bar {
@@ -598,8 +633,8 @@
 
         .b-search-input {
             flex: 1;
-            background-color: #16060a;
-            border: 1px solid #3b111c;
+            background-color: #0c1f15;
+            border: 1px solid #1f4d34;
             padding: 12px 18px;
             border-radius: 8px;
             color: #ffffff;
@@ -608,7 +643,7 @@
         }
 
         .b-search-input:focus {
-            border-color: #ea580c;
+            border-color: #dc2626;
         }
 
         .browser-grid {
@@ -620,8 +655,8 @@
         }
 
         .pack-browser-card {
-            background-color: #16060a;
-            border: 1px solid #3b111c;
+            background-color: #0c1f15;
+            border: 1px solid #1f4d34;
             border-radius: 12px;
             padding: 20px;
             display: flex;
@@ -631,8 +666,8 @@
         }
 
         .pack-browser-card:hover {
-            border-color: #ea580c;
-            box-shadow: 0 5px 15px rgba(234, 88, 12, 0.2);
+            border-color: #dc2626;
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.2);
         }
 
         .pbc-top {
@@ -646,18 +681,18 @@
             width: 50px;
             height: 50px;
             border-radius: 10px;
-            background-color: #2d121c;
+            background-color: #14352a;
             flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.5rem;
-            border: 1px solid #ea580c;
+            border: 1px solid #dc2626;
         }
 
         .pbc-info h3 {
             font-size: 1.05rem;
-            color: #fff7ed;
+            color: #f0fdf4;
             margin-bottom: 3px;
         }
 
@@ -677,12 +712,12 @@
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            border-top: 1px solid #2d121c;
+            border-top: 1px solid #14352a;
             padding-top: 15px;
         }
 
         .download-pack-btn {
-            background-color: #ea580c;
+            background-color: #dc2626;
             color: #ffffff;
             border: none;
             padding: 8px 18px;
@@ -703,8 +738,8 @@
         .aszf-content {
             max-width: 900px;
             margin: 0 auto;
-            background-color: #16060a;
-            border: 1px solid #3b111c;
+            background-color: #0c1f15;
+            border: 1px solid #1f4d34;
             padding: 30px;
             border-radius: 12px;
             color: #d1d5db;
@@ -713,7 +748,7 @@
         }
 
         .aszf-content h3 {
-            color: #ea580c;
+            color: #f87171;
             margin-top: 20px;
             margin-bottom: 10px;
             font-size: 1.1rem;
@@ -734,7 +769,7 @@
         }
 
         .track-subtitle {
-            color: #ea580c;
+            color: #f87171;
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 1.5px;
@@ -745,7 +780,7 @@
         .track-header h2 {
             font-size: 1.6rem;
             font-weight: 700;
-            color: #fff7ed;
+            color: #f0fdf4;
             margin-bottom: 6px;
         }
 
@@ -761,8 +796,8 @@
         }
 
         .server-card {
-            background-color: #16060a;
-            border: 1px solid #3b111c;
+            background-color: #0c1f15;
+            border: 1px solid #1f4d34;
             padding: 20px;
             border-radius: 12px;
             min-width: 260px;
@@ -775,12 +810,12 @@
         }
 
         .server-card:hover {
-            border-color: #ea580c;
+            border-color: #dc2626;
             transform: translateY(-2px);
         }
 
         .server-badge {
-            color: #ea580c;
+            color: #fbbf24;
             font-size: 0.7rem;
             font-weight: 700;
             letter-spacing: 1px;
@@ -791,7 +826,7 @@
         .server-name {
             font-size: 1.15rem;
             font-weight: 700;
-            color: #fff7ed;
+            color: #f0fdf4;
             margin-bottom: 6px;
         }
 
@@ -803,7 +838,7 @@
         }
 
         .server-link {
-            color: #fff7ed;
+            color: #f0fdf4;
             text-decoration: none;
             font-size: 0.85rem;
             font-weight: 600;
@@ -815,7 +850,7 @@
         }
 
         .server-link:hover {
-            color: #ea580c;
+            color: #fbbf24;
         }
 
         .faq-section {
@@ -832,22 +867,22 @@
         }
 
         .faq-item {
-            background-color: #16060a;
-            border: 1px solid #3b111c;
+            background-color: #0c1f15;
+            border: 1px solid #1f4d34;
             border-radius: 10px;
             overflow: hidden;
             transition: border-color 0.2s;
         }
 
         .faq-item:hover {
-            border-color: #ea580c;
+            border-color: #dc2626;
         }
 
         .faq-question {
             padding: 16px 20px;
             font-size: 0.95rem;
             font-weight: 600;
-            color: #fff7ed;
+            color: #f0fdf4;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
@@ -858,7 +893,7 @@
         .faq-question::after {
             content: '+';
             font-size: 1.2rem;
-            color: #ea580c;
+            color: #fbbf24;
             transition: transform 0.2s;
         }
 
@@ -882,8 +917,8 @@
         }
 
         footer {
-            border-top: 1px solid #3b111c;
-            background-color: #070204;
+            border-top: 1px solid #1f4d34;
+            background-color: #030a06;
             padding: 25px 6%;
             display: flex;
             justify-content: space-between;
@@ -913,7 +948,7 @@
         }
 
         .footer-links a:hover, .aszf-trigger:hover {
-            color: #ea580c;
+            color: #fbbf24;
         }
 
         @media (max-width: 950px) {
@@ -964,23 +999,30 @@
                 justify-content: center;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake { animation: none; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Halloweeni lebegő dekorációs elemek -->
-    <div class="floating-element fe-1">🎃</div>
-    <div class="floating-element fe-2">👻</div>
-    <div class="floating-element fe-3">🦇</div>
-    <div class="floating-element fe-4">🕯️</div>
+    <!-- Hulló hó -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <!-- Karácsonyi lebegő dekorációs elemek -->
+    <div class="floating-element fe-1">🎄</div>
+    <div class="floating-element fe-2">⛄</div>
+    <div class="floating-element fe-3">🎁</div>
+    <div class="floating-element fe-4">🔔</div>
 
     <header>
         <div class="logo">
-            <div class="logo-icon">🎃</div>
+            <div class="logo-icon">🎄</div>
             <span>DIAMONDSZIA</span>
         </div>
-        
-        <a href="https://bc2978e0.sibforms.com/serve/MUIFAFJEohIdcPHWeib_gOL40KeU1YyG7tpBwaEl30F9IBYyv2H3QKLYEFvHrxQcJE1uaTyGb1d5RcO6C8E6yRYHxTCyl3Wz7HOr6J3IjHyK4Ya00Y3PkdgiRPFg6ysd9vSaZhjcsmbdiuijBdfqHCxY1-TftBeRd-WiN4Q9XWmF61jvCVFy722S1o0YrRA_D0CcGmfMokmq4Og64Q==" target="_blank" class="gold-pulse-btn" data-key="gold-btn">🎃 Halloweeni Különlegesség</a>
+
+        <a href="https://bc2978e0.sibforms.com/serve/MUIFAFJEohIdcPHWeib_gOL40KeU1YyG7tpBwaEl30F9IBYyv2H3QKLYEFvHrxQcJE1uaTyGb1d5RcO6C8E6yRYHxTCyl3Wz7HOr6J3IjHyK4Ya00Y3PkdgiRPFg6ysd9vSaZhjcsmbdiuijBdfqHCxY1-TftBeRd-WiN4Q9XWmF61jvCVFy722S1o0YrRA_D0CcGmfMokmq4Og64Q==" target="_blank" class="gold-pulse-btn" data-key="gold-btn">🎄 Karácsonyi Különlegesség</a>
 
         <div class="nav-right">
             <nav>
@@ -1002,18 +1044,18 @@
         </div>
         <div class="hero-content">
             <div class="subtitle" data-key="hero-subtitle">Rólam</div>
-            <h1>Diamondszia - Halloweeni Kiadás</h1>
+            <h1>Diamondszia - Karácsonyi Kiadás</h1>
             <p class="description" data-key="hero-desc">
-                Üdvözöllek a kísérteties oldalamon! <span>Diamondszia</span> vagyok, Minecraft játékos és fejlesztő. Ezen az oldalon találod a halloweeni egyedi textúracsomagjaimat és projektjeimet. Csatlakozz a közösséghez a Discord szerveren!
+                Üdvözöllek a varázslatos, havas oldalamon! <span>Diamondszia</span> vagyok, Minecraft játékos és fejlesztő. Ezen az oldalon találod a karácsonyi egyedi textúracsomagjaimat és projektjeimet. Csatlakozz a közösséghez a Discord szerveren!
             </p>
             <a href="https://discord.gg/PjXmDfD3Za" target="_blank" class="discord-btn" data-key="hero-btn">Discord Szerver</a>
         </div>
     </section>
 
-    <div class="section-title reveal" id="packs" data-key="section-packs">Halloweeni Textúracsomagok</div>
+    <div class="section-title reveal" id="packs" data-key="section-packs">Karácsonyi Textúracsomagok</div>
 
     <div class="free-packs-container reveal">
-        <button class="free-packs-btn" onclick="openBrowserView()" data-key="free-packs-btn-text">🎃 Ingyenes Halloweeni Packek Megtekintése</button>
+        <button class="free-packs-btn" onclick="openBrowserView()" data-key="free-packs-btn-text">🎁 Ingyenes Karácsonyi Packek Megtekintése</button>
     </div>
 
     <!-- Grizzly Discord Bot Section -->
@@ -1122,7 +1164,7 @@
     <!-- Free Packs Modal Browser View -->
     <div id="browser-view">
         <div class="browser-header">
-            <div class="browser-title" data-key="browser-main-title">Ingyenes Halloweeni Csomagok</div>
+            <div class="browser-title" data-key="browser-main-title">Ingyenes Karácsonyi Csomagok</div>
             <button class="back-btn" onclick="closeBrowserView()" data-key="browser-back">← Vissza</button>
         </div>
 
@@ -1134,7 +1176,7 @@
             <div class="pack-browser-card" data-title="Artifact Overlay V2">
                 <div>
                     <div class="pbc-top">
-                        <div class="pbc-icon">🎃</div>
+                        <div class="pbc-icon">🎄</div>
                         <div class="pbc-info">
                             <h3>Artifact Overlay V2</h3>
                             <div class="pbc-author">Diamondszia</div>
@@ -1150,7 +1192,7 @@
             <div class="pack-browser-card" data-title="Heat Mending">
                 <div>
                     <div class="pbc-top">
-                        <div class="pbc-icon">🦇</div>
+                        <div class="pbc-icon">⛄</div>
                         <div class="pbc-info">
                             <h3>Heat Mending</h3>
                             <div class="pbc-author">Diamondszia</div>
@@ -1166,29 +1208,30 @@
             <div class="pack-browser-card" data-title="Black Artifact">
                 <div>
                     <div class="pbc-top">
-                        <div class="pbc-icon">👻</div>
+                        <div class="pbc-icon">🎁</div>
                         <div class="pbc-info">
                             <h3>Black Artifact</h3>
                             <div class="pbc-author">Diamondszia</div>
                         </div>
                     </div>
-                    <div class="pbc-desc">Sötét tónusú, egyedi stílusú textúracsomag PvP-hez és egyéb játékmódokhoz.</div>
+                    <div class="pbc-desc" data-key="free-desc-3">Sötét tónusú, egyedi stílusú textúracsomag PvP-hez és egyéb játékmódokhoz.</div>
                 </div>
                 <div class="pbc-footer">
-                    <a href="https://www.mediafire.com/file/lso1qko8kv2b6ou/Black_artifact_(nigger).zip/file" target="_blank" class="download-pack-btn" data-key="download-btn">Letöltés</a>
+                    <!-- TODO: ide kerüljön a Black Artifact letöltési linkje -->
+                    <a href="#" class="download-pack-btn" data-key="download-btn">Letöltés</a>
                 </div>
             </div>
 
             <div class="pack-browser-card" data-title="Deqal Dura">
                 <div>
                     <div class="pbc-top">
-                        <div class="pbc-icon">🕯️</div>
+                        <div class="pbc-icon">🔔</div>
                         <div class="pbc-info">
                             <h3>Deqal Dura</h3>
                             <div class="pbc-author">Diamondszia</div>
                         </div>
                     </div>
-                    <div class="pbc-desc">Tartósságjelölő és praktikus kiegészítő csomag a zavartalan játékmenetért.</div>
+                    <div class="pbc-desc" data-key="free-desc-4">Tartósságjelölő és praktikus kiegészítő csomag a zavartalan játékmenetért.</div>
                 </div>
                 <div class="pbc-footer">
                     <a href="https://www.mediafire.com/file/ocejcqsiws8mmcs/deqal_dura.rar/file" target="_blank" class="download-pack-btn" data-key="download-btn">Letöltés</a>
@@ -1206,19 +1249,40 @@
         <div class="aszf-content">
             <h3 data-key="aszf-h1">1. Bevezető rendelkezések</h3>
             <p data-key="aszf-p1">Jelen Általános Szerződési Feltételek (a továbbiakban: ÁSZF) tartalmazzák a Diamondszia weboldalon (a továbbiakban: Weboldal) elérhető digitális termékek (textúracsomagok, erőforrás csomagok) vásárlására és letöltésére vonatkozó feltételeket.</p>
-            
+
             <h3 data-key="aszf-h2">2. Szolgáltató adatai</h3>
             <p data-key="aszf-p2">A weboldal üzemeltetője Diamondszia. Elérhetőség, támogatás és hibabejelentés kizárólag a hivatalos Discord szerveren keresztül történik ticket nyitásával.</p>
-            
+
             <h3 data-key="aszf-h3">3. Termékek és Vásárlás</h3>
             <p data-key="aszf-p3">A weboldalon található fizetős termékek (pl. SynPack verziók) megvásárlása biztonságos online Stripe kártyás fizetési rendszeren keresztül történik. A sikeres tranzakciót követően a felhasználó hozzáférést kap a letöltési linkhez.</p>
-            
+
             <h3 data-key="aszf-h4">4. Szellemi tulajdonjogok</h3>
             <p data-key="aszf-p4">A weboldalon található összes textúracsomag, grafika és tartalom a szerző (Diamondszia) szellemi tulajdonát képezi. Tilos azokat engedély nélkül árusítani, módosítani vagy sajátként feltüntetni.</p>
         </div>
     </div>
 
     <script>
+        // Hóesés generálása
+        (function createSnow() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            const symbols = ['❄', '❅', '❆', '•'];
+            const count = window.innerWidth < 700 ? 35 : 70;
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (8 + Math.random() * 18) + 'px';
+                flake.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
+                const fall = 8 + Math.random() * 12;
+                const sway = 3 + Math.random() * 4;
+                flake.style.animationDuration = fall + 's, ' + sway + 's';
+                flake.style.animationDelay = (-Math.random() * fall) + 's, ' + (-Math.random() * sway) + 's';
+                container.appendChild(flake);
+            }
+        })();
+
         // Scroll reveal animation
         function revealOnScroll() {
             var reveals = document.querySelectorAll('.reveal');
@@ -1287,7 +1351,7 @@
         let currentLang = 'hu';
         const translations = {
             en: {
-                'gold-btn': '🎃 Halloween Special',
+                'gold-btn': '🎄 Christmas Special',
                 'nav-home': 'Home',
                 'nav-packs': 'Textures',
                 'nav-projects': 'Projects',
@@ -1309,21 +1373,17 @@
                 'rating-thanks': 'Thank you for your {n}-star rating!',
                 'nav-faq': 'FAQ',
                 'hero-subtitle': 'About Me',
-                'hero-desc': 'Welcome to my spooky website! I am <span>Diamondszia</span>, a Minecraft player and developer. On this site, you will find my custom Halloween texture packs and projects. Join the community on the Discord server!',
+                'hero-desc': 'Welcome to my magical, snowy website! I am <span>Diamondszia</span>, a Minecraft player and developer. On this site, you will find my custom Christmas texture packs and projects. Join the community on the Discord server!',
                 'hero-btn': 'Discord Server',
-                'section-packs': 'Halloween Texture Packs',
-                'pack-1-desc': 'If you encounter any bugs or purchasing issues, let me know on Discord by opening a ticket.',
-                'pack-2-desc': 'If you encounter any bugs or purchasing issues, let me know on Discord by opening a ticket.',
-                'pack-3-desc': 'More information and new spooky textures coming soon.',
-                'stripe-btn-text': 'Buy with Card',
-                'status-available': 'Available',
-                'status-dev': 'In Development',
-                'free-packs-btn-text': '🎃 View Free Halloween Packs',
-                'browser-main-title': 'Free Halloween Packs',
+                'section-packs': 'Christmas Texture Packs',
+                'free-packs-btn-text': '🎁 View Free Christmas Packs',
+                'browser-main-title': 'Free Christmas Packs',
                 'browser-back': '← Back',
                 'search-placeholder': 'Search texture pack...',
                 'free-desc-1': 'Free, optimized overlay texture pack for everyday gameplay.',
                 'free-desc-2': 'Custom sky and texture combination for a cozier gameplay experience.',
+                'free-desc-3': 'Dark-toned, unique-style texture pack for PvP and other game modes.',
+                'free-desc-4': 'Durability indicator and handy add-on pack for smooth gameplay.',
                 'download-btn': 'Download',
                 'track-subtitle': 'Experience',
                 'track-title': 'Projects & Servers',
@@ -1346,16 +1406,16 @@
                 'footer-terms': 'Service Terms',
                 'aszf-main-title': 'Terms and Conditions (T&C)',
                 'aszf-h1': '1. Introductory provisions',
-                'aszf-p1': 'These General Terms and Conditions contain the conditions for purchasing and downloading digital products available on the Diamondszia website.',
+                'aszf-p1': 'These General Terms and Conditions contain the conditions for purchasing and downloading digital products (texture packs, resource packs) available on the Diamondszia website.',
                 'aszf-h2': '2. Provider information',
                 'aszf-p2': 'The website operator is Diamondszia. Support and bug reports are handled exclusively via the official Discord server by opening a ticket.',
                 'aszf-h3': '3. Products and Purchases',
-                'aszf-p3': 'Paid products can be purchased through secure online Stripe card payments. Upon successful transaction, users receive immediate access to the download link.',
+                'aszf-p3': 'Paid products (e.g. SynPack versions) can be purchased through secure online Stripe card payments. Upon successful transaction, users receive access to the download link.',
                 'aszf-h4': '4. Intellectual Property',
-                'aszf-p4': 'All texture packs, graphics, and contents belong to the author (Diamondszia). Unauthorized resale or modification is strictly prohibited.'
+                'aszf-p4': 'All texture packs, graphics, and contents belong to the author (Diamondszia). Unauthorized resale, modification or claiming as your own is strictly prohibited.'
             },
             hu: {
-                'gold-btn': '🎃 Halloweeni Különlegesség',
+                'gold-btn': '🎄 Karácsonyi Különlegesség',
                 'nav-home': 'Főoldal',
                 'nav-packs': 'Textúrák',
                 'nav-projects': 'Projektek',
@@ -1377,21 +1437,17 @@
                 'rating-thanks': 'Köszönjük az értékelésed: {n} csillag!',
                 'nav-faq': 'GYIK',
                 'hero-subtitle': 'Rólam',
-                'hero-desc': 'Üdvözöllek a kísérteties oldalamon! <span>Diamondszia</span> vagyok, Minecraft játékos és fejlesztő. Ezen az oldalon találod a halloweeni egyedi textúracsomagjaimat és projektjeimet. Csatlakozz a közösséghez a Discord szerveren!',
+                'hero-desc': 'Üdvözöllek a varázslatos, havas oldalamon! <span>Diamondszia</span> vagyok, Minecraft játékos és fejlesztő. Ezen az oldalon találod a karácsonyi egyedi textúracsomagjaimat és projektjeimet. Csatlakozz a közösséghez a Discord szerveren!',
                 'hero-btn': 'Discord Szerver',
-                'section-packs': 'Halloweeni Textúracsomagok',
-                'pack-1-desc': 'Bármilyen hiba vagy vásárlási problémába ütközöl jelezd Discordon, ticket nyitásával.',
-                'pack-2-desc': 'Bármilyen hiba vagy vásárlási problémába ütközöl jelezd Discordon, ticket nyitásával.',
-                'pack-3-desc': 'További információk és új halloweeni textúrák hamarosan érkeznek.',
-                'stripe-btn-text': 'Vásárlás kártyával',
-                'status-available': 'Elérhető',
-                'status-dev': 'Fejlesztés alatt',
-                'free-packs-btn-text': '🎃 Ingyenes Halloweeni Packek Megtekintése',
-                'browser-main-title': 'Ingyenes Halloweeni Csomagok',
+                'section-packs': 'Karácsonyi Textúracsomagok',
+                'free-packs-btn-text': '🎁 Ingyenes Karácsonyi Packek Megtekintése',
+                'browser-main-title': 'Ingyenes Karácsonyi Csomagok',
                 'browser-back': '← Vissza',
                 'search-placeholder': 'Textúracsomag keresése...',
                 'free-desc-1': 'Ingyenes, optimalizált overlay textúracsomag a mindennapi játékhoz.',
                 'free-desc-2': 'Egyedi sky és textúra kombináció a hangulatosabb játékmenethez.',
+                'free-desc-3': 'Sötét tónusú, egyedi stílusú textúracsomag PvP-hez és egyéb játékmódokhoz.',
+                'free-desc-4': 'Tartósságjelölő és praktikus kiegészítő csomag a zavartalan játékmenetért.',
                 'download-btn': 'Letöltés',
                 'track-subtitle': 'Tapasztalat',
                 'track-title': 'Projektek & Szerverek',
@@ -1414,13 +1470,13 @@
                 'footer-terms': 'Felhasználási feltételek',
                 'aszf-main-title': 'Általános Szerződési Feltételek (ÁSZF)',
                 'aszf-h1': '1. Bevezető rendelkezések',
-                'aszf-p1': 'Jelen Általános Szerződési Feltételek (a továbbiakban: ÁSZF) tartalmazzák a Diamondszia weboldalon elérhető digitális termékek vásárlására és letöltésére vonatkozó feltételeket.',
+                'aszf-p1': 'Jelen Általános Szerződési Feltételek (a továbbiakban: ÁSZF) tartalmazzák a Diamondszia weboldalon elérhető digitális termékek (textúracsomagok, erőforrás csomagok) vásárlására és letöltésére vonatkozó feltételeket.',
                 'aszf-h2': '2. Szolgáltató adatai',
                 'aszf-p2': 'A weboldal üzemeltetője Diamondszia. Elérhetőség, támogatás és hibabejelentés kizárólag a hivatalos Discord szerveren keresztül történik ticket nyitásával.',
                 'aszf-h3': '3. Termékek és Vásárlás',
-                'aszf-p3': 'A weboldalon található fizetős termékek megvásárlása biztonságos online Stripe kártyás fizetési rendszeren keresztül történik.',
-                'aszf-h4': '4. Egyéb',
-                'aszf-p4': 'A weboldalon található összes textúracsomag, grafika és tartalom a szerző Diamondszia tartja fennt.'
+                'aszf-p3': 'A weboldalon található fizetős termékek (pl. SynPack verziók) megvásárlása biztonságos online Stripe kártyás fizetési rendszeren keresztül történik. A sikeres tranzakciót követően a felhasználó hozzáférést kap a letöltési linkhez.',
+                'aszf-h4': '4. Szellemi tulajdonjogok',
+                'aszf-p4': 'A weboldalon található összes textúracsomag, grafika és tartalom a szerző (Diamondszia) szellemi tulajdonát képezi. Tilos azokat engedély nélkül árusítani, módosítani vagy sajátként feltüntetni.'
             }
         };
 
@@ -1481,7 +1537,7 @@
             currentLang = currentLang === 'hu' ? 'en' : 'hu';
             document.getElementById('langToggleBtn').innerText = currentLang === 'hu' ? 'ENG' : 'HU';
             setRatingMessage(savedRating);
-            
+
             document.querySelectorAll('[data-key]').forEach(el => {
                 let key = el.getAttribute('data-key');
                 if (translations[currentLang][key]) {
